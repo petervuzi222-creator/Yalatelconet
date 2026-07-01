@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yala Telco | Building Siaya's Digital Future Together</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <header class="main-top-navbar">
+        <a href="index.html" class="top-brand-logo">
+            <i data-lucide="network" style="color: var(--brand-primary); width: 1.35rem; height: 1.35rem;"></i>
+            <span>YALA<span>TELCO</span></span>
+        </a>
+        
+        <nav class="desktop-nav-links">
+            <a href="index.html" class="nav-item-link active">Home</a>
+            <a href="#services" class="nav-item-link">Services</a>
+            <a href="packages.html" class="nav-item-link">Monthly Packages</a>
+            <a href="support.html" class="nav-item-link">Network Support</a>
+            <a href="feedback.html" class="nav-item-link">Feedback</a>
+        </nav>
+
+        <div class="header-right-actions">
+            <a href="tel:+254769703584" class="header-call-btn desktop-call-only">
+                <i data-lucide="phone" style="width: 1rem; height: 1rem;"></i> +254 769 703 584
+            </a>
+            
+            <a href="tel:+254769703584" class="mobile-call-icon-only">
+                <i data-lucide="phone" style="width: 1.15rem; height: 1.15rem;"></i>
+            </a>
+            <button class="mobile-menu-trigger-btn" id="openMenuTrigger">
+                <i data-lucide="menu" style="width: 1.2rem; height: 1.2rem;"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="window-blur-overlay" id="windowOverlay"></div>
+    <div class="main-sidebar" id="mobileSidebar">
+        <div class="sidebar-title-row">
+            <div class="brand-logo">
+                <h1>YALA<span>TELCO</span></h1>
+            </div>
+            <button class="close-sidebar-btn" id="closeMenuTrigger">
+                <i data-lucide="x" style="width: 1.5rem; height: 1.5rem;"></i>
+            </button>
+        </div>
+        <ul class="nav-menu">
+            <li class="active"><a href="index.html">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="packages.html">Monthly Packages</a></li>
+            <li><a href="support.html">Network Support</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </div>
+
+    <main>
+        
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-left-content">
+                    <div class="hero-badge">
+                        <i data-lucide="sparkles" style="width: 0.9rem; height: 0.9rem;"></i> Fiber For Business. Fiber For Home.
+                    </div>
+                    <h2>Building Siaya's <br><span>Digital Future Together</span></h2>
+                    <p>Why buy data all the time na tunakusort, seeking to have a smooth running <strong>internet at your home, appartment, bussiness or even office??</strong>. We are here to give You the best speeds and most reliable network around. We also offer <strong>CCTV Installation</strong> and <strong>Web Development</strong>.</p>
+                    <a href="#services" class="btn-primary-lg">
+                        View Our Services <i data-lucide="arrow-right" style="width: 1.1rem; height: 1.1rem;"></i>
+                    </a>
+                </div>
+
+                <div class="hero-image-frame">
+                    <img src="images/WhatsApp Image 2026-06-17 at 1.35.40 PM.jpeg" class="img-placeholder" alt="Fiber engineering team working on fusion splicing network drops">
+                    
+                    <div class="hero-floating-stat">
+                        <div style="background-color: #f0fdf4; padding: 0.5rem; border-radius: 8px;">
+                            <i data-lucide="activity" style="color: #16a34a; width: 1.25rem; height: 1.25rem;"></i>
+                        </div>
+                        <div>
+                            <h4>Always On</h4>
+                            <p>No Blink</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-section" id="services">
+            <div class="section-intro-header">
+                <span class="section-tag">Enterprise Services</span>
+                <h2>What We Engineer Best</h2>
+            </div>
+
+            <div class="services-static-grid">
+                <div class="service-card card-blue">
+                    <div class="service-card-image-box">
+                        <img src="images/homefiber.jfif" alt="Fiber Optic Deployment to the premises">
+                    </div>
+                    <div class="service-card-text-content">
+                        <div class="card-icon-header">
+                            <i data-lucide="cable"></i>
+                        </div>
+                        <h3>Fiber to the Home</h3>
+                        <p>Light up your home 24/7 with the fiber to home installations at an affordable price. Get connected on your phones, tablets, TV, e.t.c. with the fastests internet speeds. </p>
+                    </div>
+                    <a href="packages.html" class="card-action-btn">View Internet Rates</a>
+                </div>
+
+                <div class="service-card card-darkblue">
+                    <div class="service-card-image-box">
+                        <img src="images/bussinessfiber.jfif" alt="Router Administration and Corporate Server Rack Configuration">
+                    </div>
+                    <div class="service-card-text-content">
+                        <div class="card-icon-header">
+                            <i data-lucide="router"></i>
+                        </div>
+                        <h3>Fiber to Business</h3>
+                        <p>Advanced routing operations including custom MikroTik deployments, VLAN tagging trunk schemes, smart queue management, and enterprise bandwidth optimization control.</p>
+                    </div>
+                    <a href="packages.html" class="card-action-btn">View Internet Rates</a>
+                </div>
+
+                <div class="service-card card-green">
+                    <div class="service-card-image-box">
+                        <img src="images/CCTV.jfif" alt="High Definition IP Security Surveillance Cameras">
+                    </div>
+                    <div class="service-card-text-content">
+                        <div class="card-icon-header">
+                            <i data-lucide="eye"></i>
+                        </div>
+                        <h3>CCTV Installation</h3>
+                        <p>High-definition IP surveillance integrations featuring real-time network matrix feeds, custom digital recording vaults, and secure remote mobile monitoring links.</p>
+                    </div>
+                    <a href="feedback.html" class="card-action-btn">Request a Quote</a>
+                </div>
+
+                <div class="service-card card-purple">
+                    <div class="service-card-image-box">
+                        <img src="images/webdev.jfif" alt="Web Development and Modern UI Interface Design Code">
+                    </div>
+                    <div class="service-card-text-content">
+                        <div class="card-icon-header">
+                            <i data-lucide="code-2"></i>
+                        </div>
+                        <h3>Website Development</h3>
+                        <p>Engineering highly responsive, clean, and interactive corporate websites and application frontends structured to scale across fast modern architectures seamlessly.</p>
+                    </div>
+                    <a href="feedback.html" class="card-action-btn">Share Requirements</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-layout">
+            <div class="footer-about">
+                <h4>YALA TELCO</h4>
+                <p>A trusted technological solutions provider specialized in deploying custom fiber to home solutions, fiber to business, CCTV installations and advanced website development.</p>
+            </div>
+            
+            <div class="footer-nav-col">
+                <h5>Navigation Links</h5>
+                <ul>
+                    <li><a href="index.html">Home Dashboard</a></li>
+                    <li><a href="packages.html">Monthly Packages</a></li>
+                    <li><a href="support.html">Engineering Support</a></li>
+                    <li><a href="feedback.html">Client Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-nav-col">
+                <h5>Communications Node</h5>
+                <div class="contact-meta-row">
+                    <i data-lucide="map-pin"></i>
+                    <div>
+                        <strong>Our Headquarters</strong><br>
+                        <span>Town Center Area, Yala, Kenya</span>
+                    </div>
+                </div>
+                <div class="contact-meta-row">
+                    <i data-lucide="mail"></i>
+                    <div>
+                        <strong>Email us via</strong><br>
+                        <span>info@yalatelco.co.ke</span>
+                    </div>
+                   <div class="contact-meta-row">
+    <i data-lucide="phone"></i>
+    <div>
+        <strong>Call or Whatsapp</strong><br>
+        <a href="https://wa.me/254769703584?text=Hello%20Yala%20Telco%2C%20I%20have%20an%20inquiry%20regarding%20your%20monthly%20packages." target="_blank" class="footer-wa-link">
+            0769703584
+        </a>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom-system-row">
+            <div class="footer-copyright-bar">
+                <p>&copy; 2026 Yala Telco. All Technical Rights Reserved.</p>
+            </div>
+            
+            <div class="footer-partners-inline">
+                <span class="partners-inline-title">OUR PROUD PARTNERS:</span>
+                <div class="partners-inline-logos">
+                    <div class="partner-inline-item">
+                        <img src="images/manna.jfif" alt="Manna Lifestyle Enterprise Badge">
+                        <span>Manna Lifestyle</span>
+                    </div>
+                    <div class="partner-inline-item">
+                        <img src="images/art-lifestyle.jfif" alt="Art Lifestyle Logo">
+                        <span>Art Lifestyle</span>
+                    </div>
+                    <div class="partner-inline-item">
+                        <img src="images/rfg.jfif" alt="Riverfront Gardens Logo">
+                        <span>RFG</span>
+                    </div>
+                    <div class="partner-inline-item">
+                        <img src="images/education.jfif" alt="Ministry of Education Branding Emblem">
+                        <span>Ministry of Education</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
