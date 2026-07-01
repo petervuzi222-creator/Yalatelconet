@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. GLOBAL REBOOT & DESIGN VARIABLES
+   1. GLOBAL REBOOT, VARIABLES & ABSTRACT BACKGROUNDS
    ========================================================================== */
 :root {
     --brand-primary: #0284c7;       /* Tech blue primary */
@@ -52,8 +52,10 @@ body {
 .main-top-navbar {
     position: fixed;
     top: 0; left: 0; right: 0;
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--border-subtle);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
     padding: 0 4rem;
     height: 72px;
     display: flex;
@@ -149,8 +151,8 @@ body {
 
 .main-sidebar {
     position: fixed;
-    top: 0; right: -300px; bottom: 0;
-    width: 310px;
+    top: 0; right: -320px; bottom: 0;
+    width: 320px;
     background-color: white;
     z-index: 999;
     padding: 2.5rem 1.75rem;
@@ -309,6 +311,9 @@ body {
     background-color: #0369a1;
     transform: translateY(-2px);
 }
+.btn-primary-lg:active {
+    transform: translateY(1px) scale(0.98);
+}
 
 .hero-image-frame {
     position: relative;
@@ -349,17 +354,38 @@ body {
 }
 
 @media (max-width: 1024px) {
-    .hero-section { padding: 6.5rem 1.5rem 4rem 1.5rem; }
-    .hero-container { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero-left-content h2 { font-size: 2.35rem; text-align: center; }
-    .hero-left-content p { text-align: center; margin-left: auto; margin-right: auto; }
-    .btn-primary-lg { display: flex; width: 100%; max-width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .hero-section { 
+        padding: 6.5rem 1.25rem 5rem 1.25rem; 
+        background: radial-gradient(130% 65% at top center, #e0f2fe 0%, #f8fafc 75%, #ffffff 100%);
+    }
+    .hero-container { grid-template-columns: 1fr; gap: 3.5rem; }
+    
+    /* MOBILE TYPOGRAPHY POLISH */
+    .hero-left-content h2 { 
+        font-size: 2.25rem; 
+        text-align: center; 
+        letter-spacing: -0.04em; 
+        line-height: 1.2; 
+        font-weight: 900;
+    }
+    .hero-left-content p { 
+        text-align: center; 
+        margin-left: auto; 
+        margin-right: auto; 
+        font-size: 1.05rem; 
+        line-height: 1.5;
+        color: #475569;
+    }
+    
+    .btn-primary-lg { display: flex; width: 100%; max-width: 100%; padding: 1.1rem 2rem; box-sizing: border-box; }
     .hero-badge { margin: 0 auto 1.25rem auto; }
-    .hero-floating-stat { left: 16px; bottom: -16px; right: 16px; }
+    .hero-image-frame { padding: 0 0.5rem; box-sizing: border-box; }
+    .img-placeholder { height: 280px; border-radius: 20px; }
+    .hero-floating-stat { left: 1.5rem; right: 1.5rem; bottom: -1.75rem; justify-content: center; border: 1px solid var(--border-subtle); }
 }
 
 /* ==========================================================================
-   4. SERVICES & FIBER PACKAGES GRIDS
+   4. SERVICES & FIBER PACKAGES GRIDS WITH TEXTURED BACKGROUNDS
    ========================================================================== */
 .value-section {
     padding: 6rem 4rem;
@@ -404,6 +430,7 @@ body {
     justify-content: space-between;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
     position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .service-card-image-box {
@@ -462,7 +489,7 @@ body {
     font-size: 0.9rem;
     background-color: #f1f5f9;
     color: var(--brand-dark);
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s;
 }
 .service-card:hover .card-action-btn {
     background-color: var(--brand-primary);
@@ -495,6 +522,7 @@ body {
     flex-direction: column;
     gap: 1rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .pkg-speed {
@@ -558,8 +586,57 @@ body {
 .accent-premium { background-color: #7e3af2; }
 
 @media (max-width: 768px) {
-    .value-section { padding: 4rem 1.5rem; }
-    .section-intro-header h2 { font-size: 1.75rem; }
+    /* INTERACTIVE MESH REPLACEMENT OVERRIDE FOR THE EMPTY BACKGROUNDS */
+    .value-section, .packages-main-container { 
+        padding: 4rem 1.25rem; 
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(2, 132, 199, 0.04) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(126, 58, 242, 0.03) 0%, transparent 40%);
+        background-attachment: scroll;
+    }
+    
+    /* MOBILE TYPOGRAPHY OVERRIDES */
+    .section-intro-header h2 { 
+        font-size: 1.85rem; 
+        letter-spacing: -0.03em; 
+        line-height: 1.25;
+        font-weight: 800;
+    }
+    .section-intro-header { margin-bottom: 2.5rem; }
+    
+    .service-card-text-content h3 {
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+    }
+    .service-card-text-content p {
+        font-size: 0.92rem;
+        line-height: 1.5;
+    }
+    
+    /* Carousel emulation feel on horizontal scroll for packages */
+    .packages-page-grid-5 {
+        display: flex;
+        overflow-x: auto;
+        gap: 1.25rem;
+        padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+        margin-bottom: 2.5rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none; 
+    }
+    .packages-page-grid-5::-webkit-scrollbar {
+        display: none;
+    }
+    .pkg-page-card {
+        flex: 0 0 285px;
+        scroll-snap-align: center;
+        box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
+        border-color: rgba(2, 132, 199, 0.2);
+    }
+    
+    .service-card:active {
+        transform: scale(0.98);
+        box-shadow: 0 12px 20px rgba(15, 23, 42, 0.1);
+    }
 }
 
 /* ==========================================================================
@@ -587,7 +664,7 @@ body {
 
 /* NETWORK TROUBLESHOOTER ENGINE Styles */
 .troubleshooter-section {
-    max-width: 700px; margin: 3rem auto; padding: 0 1.25rem;
+    max-width: 700px; margin: 3rem auto; padding: 0 1rem;
 }
 .troubleshooter-card {
     background: white; border: 1px solid var(--border-subtle);
@@ -614,20 +691,22 @@ body {
 .diagnostic-step p { font-size: 0.95rem; margin-bottom: 1.5rem; }
 .diagnostic-options { display: flex; flex-direction: column; gap: 0.85rem; width: 100%; }
 .diag-btn {
-    background-color: white; border: 1px solid var(--border-subtle);
-    padding: 0.95rem 1.25rem; border-radius: 8px; cursor: pointer;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid var(--border-subtle);
+    padding: 1.1rem 1.25rem; border-radius: 10px; cursor: pointer;
     font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
     transition: all 0.2s; text-align: left; width: 100%;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
 }
-.diag-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); background-color: #f0f9ff; }
-.alert-btn { background-color: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.diag-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); background: #f0f9ff; }
+.diag-btn:active { transform: scale(0.98); }
+.alert-btn { background: #fff1f2; border-color: #fecdd3; color: #9f1239; box-shadow: none; }
 .alert-btn:hover { background-color: #ffe4e6; color: #9f1239; }
 .success-box { border-left-color: #22c55e; background-color: #f0fdf4; }
 
 /* FEEDBACK LAYOUT SYSTEM */
 .feedback-main-container {
-    max-width: 1100px; margin: 0 auto; padding: 6.5rem 1.25rem 4rem 1.25rem; width: 100%;
+    max-width: 1100px; margin: 0 auto; padding: 6.5rem 1rem 4rem 1rem; width: 100%;
 }
 .feedback-layout-grid {
     display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center;
@@ -647,7 +726,7 @@ body {
 .feedback-metric-box p { color: #0c4a6e; font-size: 0.9rem; margin: 0; }
 .feedback-form-side {
     background-color: white; border: 1px solid var(--border-subtle);
-    padding: 2.5rem 1.5rem; border-radius: 16px; box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.06);
+    padding: 2.5rem 1.25rem; border-radius: 16px; box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.06);
 }
 .rating-stars-row {
     display: flex; gap: 0.65rem; margin: 0.5rem 0;
@@ -657,8 +736,8 @@ body {
 }
 
 /* TEAM DISPLAYS SECTION */
-.team-main-container { max-width: 900px; margin: 0 auto; padding: 2rem; width: 100%; }
-.team-header-section { text-align: center; margin-bottom: 4rem; }
+.team-main-container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; width: 100%; }
+.team-header-section { text-align: center; margin-bottom: 3rem; }
 .team-header-section h2 { font-family: var(--font-display); font-size: 2.5rem; color: var(--brand-dark); font-weight: 800; margin-top: 0.5rem; }
 .team-display-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
 .team-profile-card { background-color: white; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 2.5rem 2rem; display: flex; gap: 1.5rem; }
@@ -674,9 +753,27 @@ body {
 }
 
 @media (max-width: 768px) {
+    /* REBALANCED BACKGROUND LAYER FOR IN-PAGE ENGINES */
+    .troubleshooter-section, .feedback-main-container {
+        background-image: radial-gradient(circle at 50% 10%, rgba(2, 132, 199, 0.03) 0%, transparent 60%);
+    }
+
     .feedback-layout-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .feedback-info-side h2 { font-size: 1.85rem; text-align: center; }
-    .feedback-info-side p { text-align: center; }
+    
+    /* COMPACT TYPOGRAPHY CORRECTIONS */
+    .feedback-info-side h2 { 
+        font-size: 1.75rem; 
+        text-align: center; 
+        letter-spacing: -0.02em;
+    }
+    .feedback-info-side p { text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .team-header-section h2 { font-size: 1.75rem; letter-spacing: -0.02em; }
+    
+    .troubleshooter-card { padding: 2rem 1.25rem; }
+    .troubleshooter-header h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+    
+    .team-profile-card { padding: 1.75rem 1.25rem; flex-direction: column; align-items: center; text-align: center; }
+    .profile-details h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
 }
 
 /* WHATSAPP GLOBAL HEADER BUTTON INQUIRY COMPONENT */
@@ -686,14 +783,14 @@ body {
     justify-content: center;
     gap: 0.5rem;
     text-decoration: none;
-    background-color: #25d366; /* Official WhatsApp Green */
+    background-color: #25d366; 
     color: #ffffff !important;
-    padding: 0.9rem 2rem;
+    padding: 1rem 2rem;
     border-radius: 50px;
     font-weight: 700;
     font-size: 1rem;
     margin-top: 1.5rem;
-    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
     transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
     width: 100%;
     box-sizing: border-box;
@@ -702,14 +799,9 @@ body {
 .single-whatsapp-inquiry-btn:hover {
     background-color: #128c7e;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
 }
-
-.single-whatsapp-inquiry-btn i, 
-.single-whatsapp-inquiry-btn svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    display: inline-block;
+.single-whatsapp-inquiry-btn:active {
+    transform: translateY(1px);
 }
 
 /* ==========================================================================
@@ -787,7 +879,7 @@ footer {
     font-size: 0.95rem;
 }
 
-/* INTEGRATED MODERN PARTNERS CARDS ENGINE (UPDATED VERSION) */
+/* INTEGRATED MODERN PARTNERS CARDS ENGINE */
 .footer-bottom-system-row {
     max-width: 1200px;
     margin: 0 auto;
@@ -858,8 +950,15 @@ footer {
 }
 
 @media (max-width: 1024px) {
-    footer { padding: 3rem 1.5rem 2rem 1.5rem; }
+    footer { padding: 3rem 1.25rem 2rem 1.25rem; }
     .footer-layout { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    
+    /* Footer Micro-Typography Corrections */
+    .footer-about h4, .footer-nav-col h5 { 
+        font-size: 1.15rem; 
+        letter-spacing: -0.01em; 
+    }
+    
     .footer-bottom-system-row { flex-direction: column; text-align: center; gap: 1.5rem; }
     .footer-partners-inline { flex-direction: column; gap: 1rem; }
     .partners-inline-logos { justify-content: center; gap: 0.75rem; }
